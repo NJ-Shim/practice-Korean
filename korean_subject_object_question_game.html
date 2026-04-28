@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>은/는 + 을/를 + 동사 의문문 만들기</title>
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif;background:#f8fafc;color:#0f172a}
+.wrap{max-width:1180px;margin:auto;padding:20px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:22px;margin-bottom:18px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
+h1{margin:0;font-size:34px}h2{margin:0 0 8px;font-size:23px}h3{margin:0 0 8px;font-size:19px}.sub,.muted{color:#64748b;line-height:1.5}.sub{margin-top:8px}
+.status{background:linear-gradient(90deg,#ecfdf5,#f0f9ff);border:1px solid #d1fae5;border-radius:22px;padding:18px;margin-top:18px}.label{color:#047857;font-weight:800;font-size:14px}.step{font-size:22px;font-weight:800;margin-top:6px}
+.tokens{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.token{background:#fff;border:1px solid #cbd5e1;border-radius:16px;padding:11px 14px;font-size:19px;font-weight:800}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:22px}.stack{display:flex;flex-direction:column;gap:18px}.list{max-height:320px;overflow:auto;margin-top:14px}.wordgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.btn{border:1px solid #e2e8f0;background:#fff;border-radius:16px;padding:11px 13px;font-weight:800;cursor:pointer;font-size:15px}.btn:disabled{background:#f1f5f9;color:#94a3b8;cursor:not-allowed}.btn.selected{background:#dcfce7;border-color:#86efac;color:#166534}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.opts3{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.pill{display:inline-block;border-radius:999px;padding:9px 14px;font-weight:800}.goodp{background:#ecfdf5;color:#047857}.tryp{background:#fff1f2;color:#be123c}.sentence{background:#f8fafc;border-radius:16px;padding:14px;font-size:21px;margin-top:12px}
+.done{max-height:270px;overflow:auto;background:#f8fafc;border-radius:16px;padding:10px;margin-top:12px}.item{border-radius:16px;border:1px solid #e2e8f0;padding:12px;margin-bottom:8px;font-size:17px}.item.good{background:#ecfdf5;border-color:#a7f3d0;color:#047857}.item.try{background:#fff1f2;border-color:#fecdd3;color:#be123c}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.wordgrid{grid-template-columns:repeat(2,1fr)}h1{font-size:28px}.token{font-size:17px}.step{font-size:18px}}
+</style></head>
+<body><div class="wrap"><div class="card"><h1>은/는 + 을/를 + 동사 의문문 만들기</h1><p class="sub">Choose in this order: subject → 은/는 → question word → 을/를 → verb. Example: 비둘기는 뭐를 해요?</p>
+<div class="status"><div class="label">Current step</div><div id="step" class="step"></div><div class="tokens"><div id="tokSubj" class="token">subject</div><div id="tokTopic" class="token">은/는</div><div id="tokObj" class="token">question word</div><div id="tokObjPart" class="token">을/를</div><div id="tokVerb" class="token">verb</div></div></div>
+<div class="grid"><div class="card" style="padding:20px"><h2>Subject list</h2><p class="muted">Choose the subject first.</p><div class="list"><div id="subjectGrid" class="wordgrid"></div></div></div>
+<div class="stack"><div class="card" style="padding:20px"><h3>은 / 는</h3><p class="muted">Choose this after selecting the subject.</p><div class="opts"><button id="eun" class="btn">은</button><button id="neun" class="btn">는</button></div></div></div></div>
+<div class="grid"><div class="card" style="padding:20px"><h2>Question word list</h2><p class="muted">Choose a question word like 뭐 or 어떤 음악.</p><div class="list"><div id="objectGrid" class="wordgrid"></div></div></div>
+<div class="stack"><div class="card" style="padding:20px"><h3>을 / 를</h3><p class="muted">Choose this after selecting the object word.</p><div class="opts"><button id="eul" class="btn">을</button><button id="reul" class="btn">를</button></div></div>
+<div class="card" style="padding:20px"><h3>Verb</h3><p class="muted">Choose one conversation-ready verb.</p><div id="verbGrid" class="opts3"></div></div></div></div>
+<div class="card" style="padding:20px;margin-top:22px"><h2>Result</h2><p class="muted">Complete it to see Good or Try again.</p><div id="resArea" style="display:none;margin-top:14px"><div id="pill" class="pill"></div><div id="resText" class="sentence"></div><div id="retry" class="muted" style="display:none;margin-top:10px">Try again. You can correct only the wrong particle.</div></div></div>
+<div class="card" style="padding:20px;margin-top:22px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>Completed questions</h2><div class="muted">If there are more than 5, scroll to see them all.</div></div><div id="done" class="done"><div class="muted">No completed questions yet.</div></div></div>
+</div></div>
+<script>
+const subjects=["저", "제 친구", "제 남동생", "제 엄마", "제 아빠", "이 사람", "비둘기", "고양이", "강아지", "BTS", "정국", "지민", "올리비아", "선생님", "학생"];
+const objects=["뭐", "무슨 음식", "어떤 음식", "무슨 음료", "어떤 음악", "무슨 노래", "어떤 드라마", "무슨 영화", "어떤 책", "무슨 게임", "어떤 사진", "무슨 영상", "무슨 공부", "어떤 운동"];
+const verbs=["먹어요", "마셔요", "들어요", "봐요", "읽어요", "해요", "공부해요", "좋아해요", "사요", "찍어요", "그려요", "춰요", "요리해요", "쇼핑해요", "운동해요"];
+const punct="?";
+const objPlaceholder="question word";
+const noneText="No completed questions yet.";
+let subj=null,topic=null,obj=null,objPart=null,verb=null,result=null,done=[],timer=null;
+const el={step:g("step"),tokSubj:g("tokSubj"),tokTopic:g("tokTopic"),tokObj:g("tokObj"),tokObjPart:g("tokObjPart"),tokVerb:g("tokVerb"),subjectGrid:g("subjectGrid"),objectGrid:g("objectGrid"),verbGrid:g("verbGrid"),eun:g("eun"),neun:g("neun"),eul:g("eul"),reul:g("reul"),resArea:g("resArea"),pill:g("pill"),resText:g("resText"),retry:g("retry"),done:g("done")};
+function g(x){return document.getElementById(x)}
+function clean(t){return (t||"").replace(/\([^)]*\)/g,"").replace(/\s+/g,"").trim()}
+function last(t){let c=clean(t);for(let i=c.length-1;i>=0;i--){let code=c.charCodeAt(i);if(code>=0xac00&&code<=0xd7a3)return c[i]}return null}
+function batchim(t){let s=last(t);if(!s)return false;return (s.charCodeAt(0)-0xac00)%28!==0}
+function topicCorrect(t){return batchim(t)?"은":"는"}
+function objPartCorrect(t){return batchim(t)?"을":"를"}
+function escapeHtml(t){let d=document.createElement("div");d.textContent=t;return d.innerHTML}
+function stage(){if(!subj)return 1;if(!topic)return 2;if(!obj)return 3;if(!objPart)return 4;if(!verb)return 5;return 6}
+function reset(){clearTimeout(timer);subj=null;topic=null;obj=null;objPart=null;verb=null;result=null;render()}
+function sentence(s=subj,tp=topic,o=obj,op=objPart,v=verb){return s+tp+" "+o+op+" "+v+punct}
+function evaluate(tp=topic,op=objPart){if(!subj||!tp||!obj||!op||!verb)return;let okT=tp===topicCorrect(subj);let okO=op===objPartCorrect(obj);let text=sentence(subj,tp,obj,op,verb);let status=(okT&&okO)?"good":"try";result={text,status};done.push({text,status});if(status==="good"){timer=setTimeout(reset,800)}else{if(!okT)topic=null;else if(!okO)objPart=null}render()}
+function pickSubj(x){if(stage()!==1)return;subj=x;result=null;render()}
+function pickTopic(x){if(!subj)return;if(stage()!==2 && !(obj&&objPart&&verb))return;topic=x;result=null;if(obj&&objPart&&verb)evaluate(x,objPart);else render()}
+function pickObj(x){if(stage()!==3)return;obj=x;result=null;render()}
+function pickObjPart(x){if(!obj)return;if(stage()!==4 && !(subj&&topic&&verb))return;objPart=x;result=null;if(subj&&topic&&verb)evaluate(topic,x);else render()}
+function pickVerb(x){if(stage()!==5)return;verb=x;evaluate(topic,objPart)}
+function cls(sel){return "btn"+(sel?" selected":"")}
+function list(grid,arr,en,selected,handler){grid.innerHTML="";arr.forEach(x=>{let b=document.createElement("button");b.className=cls(selected===x);b.disabled=!en;b.textContent=x;b.onclick=()=>handler(x);grid.appendChild(b)})}
+function setB(b,en,sel){b.disabled=!en;b.className=cls(sel)}
+function opts(){let st=stage();setB(el.eun,st===2||!!(obj&&objPart&&verb),topic==="은");setB(el.neun,st===2||!!(obj&&objPart&&verb),topic==="는");setB(el.eul,st===4||!!(subj&&topic&&verb),objPart==="을");setB(el.reul,st===4||!!(subj&&topic&&verb),objPart==="를")}
+function renderResult(){if(!result){el.resArea.style.display="none";return}el.resArea.style.display="block";el.pill.textContent=result.status==="good"?"Good":"Try again";el.pill.className="pill "+(result.status==="good"?"goodp":"tryp");el.resText.textContent=result.text;el.retry.style.display=result.status==="try"?"block":"none"}
+function renderDone(){if(!done.length){el.done.innerHTML='<div class="muted">'+noneText+'</div>';return}el.done.innerHTML=done.map((it,i)=>`<div class="item ${it.status}">${i+1}. ${escapeHtml(it.text)} ${it.status==="good"?"(Good😍)":"(Try again😥)"}</div>`).join("")}
+function render(){let st=stage();el.step.textContent=st===1?"Step 1: Choose a subject":st===2?"Step 2: Choose 은/는":st===3?"Step 3: Choose a question word":st===4?"Step 4: Choose 을/를":st===5?"Step 5: Choose a verb":"Check your result";el.tokSubj.textContent=subj||"subject";el.tokTopic.textContent=topic||"은/는";el.tokObj.textContent=obj||objPlaceholder;el.tokObjPart.textContent=objPart||"을/를";el.tokVerb.textContent=verb||"verb";list(el.subjectGrid,subjects,st===1,subj,pickSubj);list(el.objectGrid,objects,st===3,obj,pickObj);list(el.verbGrid,verbs,st===5,verb,pickVerb);opts();renderResult();renderDone()}
+el.eun.onclick=()=>pickTopic("은");el.neun.onclick=()=>pickTopic("는");el.eul.onclick=()=>pickObjPart("을");el.reul.onclick=()=>pickObjPart("를");render();
+</script></body></html>

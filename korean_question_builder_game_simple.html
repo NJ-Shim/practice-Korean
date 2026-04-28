@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한국어 의문문 만들기 게임</title>
+  <style>
+    :root{
+      --bg:#f8fafc; --card:#ffffff; --line:#e2e8f0; --text:#0f172a; --muted:#64748b;
+      --green:#047857; --green-bg:#ecfdf5; --green-line:#a7f3d0;
+      --red:#be123c; --red-bg:#fff1f2; --red-line:#fecdd3; --blue:#0f172a; --blue-hover:#1e293b;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,"Noto Sans KR",sans-serif;background:var(--bg);color:var(--text)}
+    .wrap{max-width:1200px;margin:0 auto;padding:20px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 8px 24px rgba(15,23,42,.06);padding:24px}
+    h1{margin:0;font-size:38px} h2{margin:0 0 8px;font-size:24px} h3{margin:0 0 8px;font-size:20px} p{margin:0}
+    .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap}
+    .sub{margin-top:8px;color:var(--muted);font-size:16px}
+    .btn{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:18px;padding:12px 16px;cursor:pointer;font-size:15px;font-weight:600;transition:.15s ease}
+    .btn:hover:enabled{background:#f8fafc;border-color:#cbd5e1}
+    .btn:disabled{cursor:not-allowed;color:#94a3b8;background:#f1f5f9;border-color:#f1f5f9}
+    .btn.selected{background:#dcfce7;border-color:#86efac;color:#166534}
+    .btn.dark{background:var(--blue);color:#fff;border-color:var(--blue)}
+    .btn.dark:hover{background:var(--blue-hover)}
+    .status-card{margin-top:20px;border:1px solid #d1fae5;background:linear-gradient(90deg,#ecfdf5,#f0f9ff);border-radius:24px;padding:20px}
+    .small-title{color:var(--green);font-size:14px;font-weight:700}
+    .step{margin-top:6px;font-size:22px;font-weight:700}
+    .tokens{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+    .token{border:1px solid var(--line);background:#fff;padding:12px 16px;border-radius:18px;font-size:20px;font-weight:700}
+    .grid{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-top:24px}
+    .side-stack{display:flex;flex-direction:column;gap:20px}
+    .word-list{margin-top:16px;max-height:520px;overflow:auto;padding-right:6px}
+    .word-grid{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:12px}
+    .option-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+    .file-label{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:16px;border:1px dashed #cbd5e1;background:#f8fafc;cursor:pointer;font-weight:600}
+    .file-label input{display:none}
+    .note{font-size:13px;color:var(--muted)}
+    .result-pill{display:inline-block;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px}
+    .good-pill{background:var(--green-bg); color:var(--green)}
+    .try-pill{background:var(--red-bg); color:var(--red)}
+    .sentence-box{margin-top:14px;background:#f8fafc;border-radius:18px;padding:16px;font-size:22px}
+    .muted{color:var(--muted)}
+    .completed-box{margin-top:14px;max-height:280px;overflow:auto;background:#f8fafc;border-radius:18px;padding:12px}
+    .completed-item{border:1px solid var(--line);background:#fff;border-radius:18px;padding:14px 16px;margin-bottom:10px;font-size:18px}
+    .completed-item.good{background:var(--green-bg);border-color:var(--green-line);color:var(--green)}
+    .completed-item.try{background:var(--red-bg);border-color:var(--red-line);color:var(--red)}
+    .helper{margin-top:12px;font-size:13px;color:var(--muted)}
+    @media (max-width:920px){
+      .grid{grid-template-columns:1fr}
+      .word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      h1{font-size:30px}
+      .step{font-size:18px}
+      .token{font-size:18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="top">
+        <div>
+          <h1>한국어 의문문 만들기 게임</h1>
+          <p class="sub">Choose in this order: word → 은/는 → question ending</p>
+</div>
+</div>
+
+      <div class="status-card">
+        <div class="small-title">Current step</div>
+        <div class="step" id="stepLabel">Step 1: Choose a word</div>
+        <div class="tokens">
+          <div class="token" id="tokenWord">word</div>
+          <div class="token" id="tokenParticle">은/는</div>
+          <div class="token" id="tokenEnding">question ending</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card" style="padding:20px;">
+          <h2>Word list</h2>
+          <p class="muted">Choose one word and make a question.</p>
+          <div class="word-list">
+            <div class="word-grid" id="wordGrid"></div>
+          </div>
+        </div>
+
+        <div class="side-stack">
+          <div class="card" style="padding:20px;">
+            <h3>은 / 는</h3>
+            <p class="muted">Choose this after selecting a word.</p>
+            <div class="option-grid">
+              <button class="btn" id="particle-eun">은</button>
+              <button class="btn" id="particle-neun">는</button>
+            </div>
+          </div>
+
+          <div class="card" style="padding:20px;">
+            <h3>Question endings</h3>
+            <p class="muted">Choose this after selecting 은/는.</p>
+            <div class="option-grid" style="grid-template-columns:1fr;">
+              <button class="btn" id="ending-mwo">뭐예요?</button>
+              <button class="btn" id="ending-nugu">누구예요?</button>
+              <button class="btn" id="ending-museun">무슨 요일이에요?</button>
+              <button class="btn" id="ending-myeotsal">몇 살이에요?</button>
+            </div>
+            <div class="helper">This version checks only whether 은/는 is correct for the chosen word.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:20px; margin-top:24px;">
+        <h2>Result</h2>
+        <p class="muted" id="resultHint">Complete the question to see Good or Try again.</p>
+        <div id="resultArea" style="display:none; margin-top:14px;">
+          <div class="result-pill" id="resultPill"></div>
+          <div class="sentence-box" id="resultSentence"></div>
+          <div class="muted" id="retryHint" style="margin-top:10px; display:none;">
+            Try again. You can correct only the wrong particle.
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:20px; margin-top:24px;">
+        <div style="display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap;">
+          <h2>Completed questions</h2>
+          <div class="muted">If there are more than 5 questions, scroll to see them all.</div>
+        </div>
+        <div class="completed-box" id="completedBox">
+          <div class="muted">No completed questions yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let words = [
+      "제 이름", "제 취미", "제 직업", "제 남동생", "제 친구", "제 삼촌", "올리비아",
+      "BTS", "이 사람", "이것", "오늘", "내일", "모레",
+      "23살", "대학생", "학생", "여자", "BTS 팬", "아미",
+      "Metallica 팬", "Imagine Dragons 팬", "음악 듣기", "그림 그리기", "책 읽기",
+      "영화 보기", "넷플릭스 보기", "유튜브 보기", "산책", "여행", "게임",
+      "캠핑", "수영", "쇼핑", "한국어 선생님", "영어 선생님", "주유소 직원",
+      "폴란드 사람", "영국 사람", "미국 사람", "한국 사람", "남자",
+      "초등학생", "중학생", "고등학생", "16살", "제 엄마", "제 아빠",
+      "제 강아지", "제 고양이", "7명", "아이돌", "가수", "댄서", "래퍼",
+      "미래", "슈가", "진", "제이홉", "RM", "지민", "뷔", "정국",
+      "고양이", "강아지", "휴대폰", "책", "노트북", "마우스", "커피", "술",
+      "월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일", "주말"
+    ];
+
+    let word = null;
+    let particle = null;
+    let ending = null;
+    let result = null;
+    let completed = [];
+    let autoResetTimer = null;
+
+    const stepLabelMap = {
+      1: "Step 1: Choose a word",
+      2: "Step 2: Choose 은/는",
+      3: "Step 3: Choose a question ending",
+      4: "Check your result"
+    };
+
+    const el = {
+      wordGrid: document.getElementById("wordGrid"),
+      tokenWord: document.getElementById("tokenWord"),
+      tokenParticle: document.getElementById("tokenParticle"),
+      tokenEnding: document.getElementById("tokenEnding"),
+      stepLabel: document.getElementById("stepLabel"),
+      resultArea: document.getElementById("resultArea"),
+      resultPill: document.getElementById("resultPill"),
+      resultSentence: document.getElementById("resultSentence"),
+      retryHint: document.getElementById("retryHint"),
+      completedBox: document.getElementById("completedBox"),
+      particleEun: document.getElementById("particle-eun"),
+      particleNeun: document.getElementById("particle-neun"),
+      endingMwo: document.getElementById("ending-mwo"),
+      endingNugu: document.getElementById("ending-nugu"),
+      endingMuseun: document.getElementById("ending-museun"),
+      endingMyeotsal: document.getElementById("ending-myeotsal")
+    };
+
+    function getStage(){
+      if (!word) return 1;
+      if (!particle) return 2;
+      if (!ending) return 3;
+      return 4;
+    }
+
+    function cleanKorean(text){
+      return (text || "").replace(/\([^)]*\)/g, "").replace(/\s+/g, "").trim();
+    }
+
+    function getLastHangulSyllable(text){
+      const cleaned = cleanKorean(text);
+      for (let i = cleaned.length - 1; i >= 0; i--) {
+        const code = cleaned.charCodeAt(i);
+        if (code >= 0xac00 && code <= 0xd7a3) return cleaned[i];
+      }
+      return null;
+    }
+
+    function hasBatchim(text){
+      const syllable = getLastHangulSyllable(text);
+      if (!syllable) return false;
+      const code = syllable.charCodeAt(0) - 0xac00;
+      return code % 28 !== 0;
+    }
+
+    function correctParticle(text){
+      return hasBatchim(text) ? "은" : "는";
+    }
+
+    function resetCurrent(){
+      clearTimeout(autoResetTimer);
+      word = null;
+      particle = null;
+      ending = null;
+      result = null;
+      render();
+    }
+
+    function addCompleted(sentence, status){
+      completed.push({ text: sentence, status });
+    }
+
+    function evaluateCurrent(selectedParticle = particle, selectedEnding = ending){
+      if (!word || !selectedParticle || !selectedEnding) return;
+
+      const isParticleCorrect = selectedParticle === correctParticle(word);
+      const sentence = `${word}${selectedParticle} ${selectedEnding}`;
+      const status = isParticleCorrect ? "good" : "try";
+
+      result = { status, text: sentence };
+      addCompleted(sentence, status);
+
+      if (status === "good") {
+        autoResetTimer = setTimeout(() => resetCurrent(), 800);
+      } else {
+        particle = null;
+      }
+      render();
+    }
+
+    function handleWordClick(selectedWord){
+      if (getStage() !== 1) return;
+      word = selectedWord;
+      result = null;
+      render();
+    }
+
+    function handleParticleClick(selectedParticle){
+      if (!word) return;
+      if (getStage() !== 2 && !(word && ending)) return;
+
+      particle = selectedParticle;
+      result = null;
+
+      if (ending) {
+        evaluateCurrent(selectedParticle, ending);
+        return;
+      }
+      render();
+    }
+
+    function handleEndingClick(selectedEnding){
+      if (!word || !particle) return;
+      ending = selectedEnding;
+      evaluateCurrent(particle, selectedEnding);
+    }
+
+    function renderWordButtons(){
+      el.wordGrid.innerHTML = "";
+      const enabled = getStage() === 1;
+      words.forEach((w) => {
+        const btn = document.createElement("button");
+        btn.className = "btn" + (word === w ? " selected" : "");
+        btn.disabled = !enabled;
+        btn.textContent = w;
+        btn.addEventListener("click", () => handleWordClick(w));
+        el.wordGrid.appendChild(btn);
+      });
+    }
+
+    function renderOptions(){
+      const particleEnabled = getStage() === 2 || (!!word && !!ending);
+      const endingEnabled = getStage() === 3 || (!!word && !!particle);
+
+      [[el.particleEun,"은"],[el.particleNeun,"는"]].forEach(([button,val])=>{
+        button.disabled = !particleEnabled;
+        button.className = "btn" + (particle === val ? " selected" : "");
+      });
+
+      [
+        [el.endingMwo,"뭐예요?"],[el.endingNugu,"누구예요?"],
+        [el.endingMuseun,"무슨 요일이에요?"],[el.endingMyeotsal,"몇 살이에요?"]
+      ].forEach(([button,val])=>{
+        button.disabled = !endingEnabled;
+        button.className = "btn" + (ending === val ? " selected" : "");
+      });
+    }
+
+    function renderResult(){
+      if (!result) {
+        el.resultArea.style.display = "none";
+        return;
+      }
+      el.resultArea.style.display = "block";
+      el.resultPill.textContent = result.status === "good" ? "Good" : "Try again";
+      el.resultPill.className = "result-pill " + (result.status === "good" ? "good-pill" : "try-pill");
+      el.resultSentence.textContent = result.text;
+      el.retryHint.style.display = result.status === "try" ? "block" : "none";
+    }
+
+    function escapeHtml(text){
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderCompleted(){
+      if (completed.length === 0) {
+        el.completedBox.innerHTML = '<div class="muted">No completed questions yet.</div>';
+        return;
+      }
+      el.completedBox.innerHTML = completed.map((item, index) => {
+        const suffix = item.status === "good" ? "(Good😍)" : "(Try again😥)";
+        const cls = item.status === "good" ? "good" : "try";
+        return `<div class="completed-item ${cls}">${index + 1}. ${escapeHtml(item.text)} ${suffix}</div>`;
+      }).join("");
+    }
+
+    function render(){
+      const stage = getStage();
+      el.stepLabel.textContent = stepLabelMap[stage];
+      el.tokenWord.textContent = word || "word";
+      el.tokenParticle.textContent = particle || "은/는";
+      el.tokenEnding.textContent = ending || "question ending";
+      renderWordButtons();
+      renderOptions();
+      renderResult();
+      renderCompleted();
+    }
+    el.particleEun.addEventListener("click", () => handleParticleClick("은"));
+    el.particleNeun.addEventListener("click", () => handleParticleClick("는"));
+    el.endingMwo.addEventListener("click", () => handleEndingClick("뭐예요?"));
+    el.endingNugu.addEventListener("click", () => handleEndingClick("누구예요?"));
+    el.endingMuseun.addEventListener("click", () => handleEndingClick("무슨 요일이에요?"));
+    el.endingMyeotsal.addEventListener("click", () => handleEndingClick("몇 살이에요?"));
+
+    render();
+  </script>
+</body>
+</html>
