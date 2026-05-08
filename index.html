@@ -1,125 +1,25 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>한국어 문법 게임</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
-    }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 48px; }
-    .card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-    }
-    h1 { margin: 0; font-size: 34px; line-height: 1.25; }
-    .sub { margin-top: 10px; color: #64748b; font-size: 16px; line-height: 1.6; }
-    .section { margin-top: 30px; }
-    .section-title { font-size: 21px; font-weight: 800; margin-bottom: 14px; }
-    .menu { display: grid; gap: 14px; }
-    .menu-link {
-      display: block;
-      text-decoration: none;
-      color: inherit;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 18px 20px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    }
-    .menu-link:hover {
-      transform: translateY(-1px);
-      border-color: #cbd5e1;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
-    }
-    .menu-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .menu-number {
-      font-size: 14px;
-      font-weight: 800;
-      color: #047857;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      border-radius: 999px;
-      padding: 6px 10px;
-    }
-    .menu-name { font-size: 20px; font-weight: 800; color: #0f172a; }
-    .menu-desc { margin-top: 8px; color: #64748b; font-size: 15px; line-height: 1.5; }
-    .footer-note { margin-top: 26px; color: #94a3b8; font-size: 13px; line-height: 1.5; }
-    @media (max-width: 640px) {
-      .wrap { padding: 20px 14px 32px; }
-      .card { padding: 20px; }
-      h1 { font-size: 28px; }
-      .menu-name { font-size: 18px; }
-    }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="card">
-      <h1>한국어 문법 게임</h1>
-      <p class="sub">
-        원하는 문법 게임을 선택하세요. 각 게임은 단어를 클릭해서 한국어 문장을 만드는 연습입니다.
-      </p>
-
-      <div class="section">
-        <div class="section-title">은/는 + 이에요/예요</div>
-        <div class="menu">
-          <a class="menu-link" href="./korean_question_builder_game_simple.html">
-            <div class="menu-top">
-              <div class="menu-name">의문문 만들기</div>
-              <div class="menu-number">1</div>
-            </div>
-            <div class="menu-desc">예: 이 사람은 누구예요?</div>
-          </a>
-
-          <a class="menu-link" href="./korean_sentence_builder_game_simple.html">
-            <div class="menu-top">
-              <div class="menu-name">평서문 만들기</div>
-              <div class="menu-number">2</div>
-            </div>
-            <div class="menu-desc">예: 저는 학생이에요.</div>
-          </a>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="section-title">은/는 + 을/를 + 동사</div>
-        <div class="menu">
-          <a class="menu-link" href="./korean_subject_object_question_game.html">
-            <div class="menu-top">
-              <div class="menu-name">의문문 만들기</div>
-              <div class="menu-number">3</div>
-            </div>
-            <div class="menu-desc">예: 비둘기는 뭐를 해요?</div>
-          </a>
-
-          <a class="menu-link" href="./korean_subject_object_sentence_game.html">
-            <div class="menu-top">
-              <div class="menu-name">평서문 만들기</div>
-              <div class="menu-number">4</div>
-            </div>
-            <div class="menu-desc">예: 비둘기는 밥을 먹어요.</div>
-          </a>
-        </div>
-      </div>
-
-      <div class="footer-note">
-        GitHub Pages에 배포할 때는 이 파일명을 <strong>index.html</strong>로 바꾸고, 4개의 게임 HTML 파일과 같은 폴더에 넣어 주세요.
-      </div>
-    </div>
-  </div>
-</body>
-</html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>한국어 문법 게임</title>
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif;background:#f8fafc;color:#0f172a}
+.wrap{max-width:920px;margin:0 auto;padding:32px 20px 48px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:28px;box-shadow:0 10px 30px rgba(15,23,42,.06)}
+h1{margin:0;font-size:34px}.sub{margin-top:10px;color:#64748b;font-size:16px;line-height:1.6}.section{margin-top:30px}.section-title{font-size:21px;font-weight:800;margin-bottom:14px}.menu{display:grid;gap:14px}
+.menu-link{display:block;text-decoration:none;color:inherit;background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:18px 20px}.menu-link:hover{border-color:#cbd5e1;box-shadow:0 8px 20px rgba(15,23,42,.06)}
+.menu-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.menu-number{font-size:14px;font-weight:800;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:6px 10px}
+.menu-name{font-size:20px;font-weight:800}.menu-desc{margin-top:8px;color:#64748b;font-size:15px;line-height:1.5}.footer-note{margin-top:26px;color:#94a3b8;font-size:13px}
+@media(max-width:640px){.wrap{padding:20px 14px 32px}.card{padding:20px}h1{font-size:28px}.menu-name{font-size:18px}}
+</style></head><body><div class="wrap"><div class="card"><h1>한국어 문법 게임</h1><p class="sub">원하는 문법 게임을 선택하세요. 각 게임은 단어를 클릭해서 한국어 문장을 만드는 연습입니다.</p>
+<div class="section"><div class="section-title">은/는 + 이에요/예요</div><div class="menu">
+<a class="menu-link" href="./korean_question_builder_game_simple.html"><div class="menu-top"><div class="menu-name">의문문 만들기</div><div class="menu-number">1</div></div><div class="menu-desc">예: 이 사람은 누구예요?</div></a>
+<a class="menu-link" href="./korean_sentence_builder_game_simple.html"><div class="menu-top"><div class="menu-name">평서문 만들기</div><div class="menu-number">2</div></div><div class="menu-desc">예: 저는 학생이에요.</div></a>
+</div></div>
+<div class="section"><div class="section-title">은/는 + 을/를 + 동사</div><div class="menu">
+<a class="menu-link" href="./korean_subject_object_question_game.html"><div class="menu-top"><div class="menu-name">의문문 만들기</div><div class="menu-number">3</div></div><div class="menu-desc">예: 비둘기는 뭐를 해요?</div></a>
+<a class="menu-link" href="./korean_subject_object_sentence_game.html"><div class="menu-top"><div class="menu-name">평서문 만들기</div><div class="menu-number">4</div></div><div class="menu-desc">예: 비둘기는 밥을 먹어요.</div></a>
+</div></div>
+<div class="section"><div class="section-title">이/가 + 있어요 / 아니에요</div><div class="menu">
+<a class="menu-link" href="./korean_i_ga_question_game.html"><div class="menu-top"><div class="menu-name">이/가 의문문 만들기</div><div class="menu-number">5</div></div><div class="menu-desc">예: 남자친구가 있어요?</div></a>
+<a class="menu-link" href="./korean_i_ga_sentence_game.html"><div class="menu-top"><div class="menu-name">이/가 평서문 만들기</div><div class="menu-number">6</div></div><div class="menu-desc">예: 남자친구가 있어요.</div></a>
+<a class="menu-link" href="./korean_i_ga_negative_game.html"><div class="menu-top"><div class="menu-name">이/가 아니에요 부정문 만들기</div><div class="menu-number">7</div></div><div class="menu-desc">예: 아니요. 남자친구가 아니에요.</div></a>
+</div></div>
+<div class="footer-note">GitHub Pages에 배포할 때는 이 파일명을 index.html로 바꾸고, 모든 게임 HTML 파일과 같은 폴더에 넣어 주세요.</div></div></div></body></html>
